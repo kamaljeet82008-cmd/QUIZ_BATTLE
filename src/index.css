@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #090710;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Glassmorphism */
+.glass-panel {
+  background: rgba(30, 25, 44, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Kahoot Shape Buttons */
+.kahoot-btn-red {
+  background-color: #e21b3c;
+  color: white;
+  box-shadow: 0 6px 0 #9b1328;
+  transition: all 0.15s ease-in-out;
+}
+.kahoot-btn-red:hover {
+  background-color: #f12547;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #9b1328;
+}
+.kahoot-btn-red:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #9b1328;
+}
+
+.kahoot-btn-blue {
+  background-color: #1368ce;
+  color: white;
+  box-shadow: 0 6px 0 #0b4388;
+  transition: all 0.15s ease-in-out;
+}
+.kahoot-btn-blue:hover {
+  background-color: #1a78e8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #0b4388;
+}
+.kahoot-btn-blue:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #0b4388;
+}
+
+.kahoot-btn-yellow {
+  background-color: #d89e00;
+  color: white;
+  box-shadow: 0 6px 0 #8c6700;
+  transition: all 0.15s ease-in-out;
+}
+.kahoot-btn-yellow:hover {
+  background-color: #ebb00e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #8c6700;
+}
+.kahoot-btn-yellow:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #8c6700;
+}
+
+.kahoot-btn-green {
+  background-color: #26890c;
+  color: white;
+  box-shadow: 0 6px 0 #185807;
+  transition: all 0.15s ease-in-out;
+}
+.kahoot-btn-green:hover {
+  background-color: #2da40f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #185807;
+}
+.kahoot-btn-green:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #185807;
+}
+
+.kahoot-btn-purple {
+  background-color: #46178f;
+  color: white;
+  box-shadow: 0 6px 0 #2b0c5d;
+  transition: all 0.15s ease-in-out;
+}
+.kahoot-btn-purple:hover {
+  background-color: #571eb3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #2b0c5d;
+}
+.kahoot-btn-purple:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #2b0c5d;
+}
+
+/* Animations */
+@keyframes timerPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.animate-timer-pulse {
+  animation: timerPulse 0.8s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #13101c;
+}
+::-webkit-scrollbar-thumb {
+  background: #46178f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #eb008b;
+}

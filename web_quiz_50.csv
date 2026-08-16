@@ -1,0 +1,51 @@
+Question,Option 1,Option 2,Option 3,Option 4,Correct Answer,Timer,Points,Difficulty
+What does HTML stand for?,HyperText Markup Language,HighText Machine Language,HyperTransfer Mark Language,Hyperlink Text Management,1,15,1000,Easy
+Which CSS property changes text color?,color,font-color,text-color,fill-color,1,15,1000,Easy
+Which keyword defines a constant in JavaScript?,const,let,var,static,1,15,1000,Easy
+What hook handles side effects in React?,useEffect,useState,useContext,useReducer,1,20,1000,Easy
+Which Redux function creates slice reducers automatically?,createSlice,createStore,createReducer,createAction,1,20,1000,Easy
+What type of data does useState return?,An array with state and setter function,An object,A promise,A string,1,20,1000,Easy
+What does DOM stand for in web dev?,Document Object Model,Data Object Mode,Digital Optical Media,Dynamic Output Method,1,15,1000,Easy
+Which HTTP status code means Not Found?,404,200,500,301,1,15,1000,Easy
+What is the command to create a new Vite app?,npx create-vite,npm new vite,npm start vite,vite init,1,20,1000,Medium
+Which array method adds an item to the end of an array?,push(),pop(),shift(),unshift(),1,15,1000,Easy
+What package connects React components to Redux store?,react-redux,redux-react,redux-connect,react-store,1,15,1000,Easy
+Which HTML tag is used for top navigation?,<nav>,<header>,<section>,<aside>,1,15,1000,Easy
+What is the purpose of Redux Thunk?,Handling async actions,Styling components,Creating routes,Parsing JSON,1,20,1000,Medium
+Which CSS layout system works in two dimensions?,CSS Grid,Flexbox,Float,Inline-block,1,20,1000,Medium
+What keyword exports a default entity in ES modules?,export default,module.exports,export main,export public,1,15,1000,Easy
+What function converts JSON string into JavaScript object?,JSON.parse(),JSON.stringify(),JSON.toObject(),JSON.convert(),1,15,1000,Easy
+Which event fires when a form is submitted?,submit,click,change,load,1,15,1000,Easy
+What does API stand for?,Application Programming Interface,Automated Program Integration,Applied Performance Index,Advanced Processing Instruction,1,15,1000,Easy
+What hook returns a memoized value in React?,useMemo,useCallback,useRef,useMemoized,1,20,1000,Medium
+Which Git command initializes a repository?,git init,git start,git create,git new,1,15,1000,Easy
+What is the virtual DOM in React?,In-memory representation of real DOM,Actual browser DOM,CSS styling engine,Database cache,1,20,1000,Medium
+Which HTML input type creates a checkbox?,checkbox,radio,check,button,1,15,1000,Easy
+Which CSS property is used for glassmorphism translucent blur?,backdrop-filter,box-shadow,opacity-filter,blend-mode,1,20,1000,Medium
+What is the purpose of JSX?,Syntactic sugar for React.createElement,Direct HTML parser,CSS preprocessor,Database query language,1,20,1000,Medium
+Which statement stops a loop in JavaScript?,break,continue,return,exit,1,15,1000,Easy
+What does REST stand for in web APIs?,Representational State Transfer,Remote Service Transfer,Rapid Encoding Standard,Realtime Socket Transmission,1,20,1000,Medium
+Which hook holds a mutable reference in React?,useRef,useState,useMemo,useContext,1,20,1000,Medium
+What is the default port for Vite dev server?,5173,3000,8080,5000,1,15,1000,Easy
+Which array method creates a new array with filtered elements?,filter(),map(),forEach(),reduce(),1,15,1000,Easy
+What is the entry point file for standard Vite React apps?,src/main.jsx,src/index.js,src/App.js,public/index.html,1,15,1000,Easy
+What does SQL stand for?,Structured Query Language,Standard Quality Logic,System Quick Link,Sequential Queue List,1,15,1000,Easy
+Which status code means Internal Server Error?,500,400,404,200,1,15,1000,Easy
+Which CSS selector targets elements by ID?,#id,.id,element[id],*id,1,15,1000,Easy
+What does strict mode in React do?,Enforces extra checks and warnings in development,Blocks network calls,Disables hooks,Encrypts state,1,20,1000,Medium
+Which method combines two arrays in JS?,concat(),push(),merge(),join(),1,15,1000,Easy
+What hook gets context value in React?,useContext,useStore,useProvider,useGlobal,1,15,1000,Easy
+Which CSS property controls z-axis stacking order?,z-index,order,elevation,stack,1,15,1000,Easy
+What is a closure in JavaScript?,A function bundled with its lexical environment,A closed loop,A private class method,A memory leak,1,20,1000,Hard
+What method cancels an event's default behavior?,preventDefault(),stopPropagation(),cancelEvent(),stop(),1,15,1000,Easy
+Which company originally created React?,Meta (Facebook),Google,Microsoft,Twitter,1,15,1000,Easy
+What is the purpose of package.json?,Declares dependencies and project metadata,Stores CSS styles,Compiles JS code,Database schema,1,15,1000,Easy
+Which hook returns a memoized callback function?,useCallback,useMemo,useEffect,useRef,1,20,1000,Medium
+What operator is used for optional chaining in JS?,?.,??,||,&&,1,15,1000,Easy
+Which command builds a React project for production?,npm run build,npm start,npm dev,npm compile,1,15,1000,Easy
+What does JWT stand for in authentication?,JSON Web Token,Java Web Technology,Joined Web Text,JavaScript Token,1,15,1000,Easy
+What method converts an object to a JSON string?,JSON.stringify(),JSON.parse(),JSON.toString(),JSON.serialize(),1,15,1000,Easy
+Which CSS property makes text bold?,font-weight,font-style,text-decoration,font-bold,1,15,1000,Easy
+What is the purpose of Redux DevTools?,Inspecting and time-travel debugging state,Compiling React code,Styling components,Database management,1,20,1000,Medium
+Which array method accumulates elements into a single output?,reduce(),map(),filter(),find(),1,20,1000,Medium
+What is the main benefit of Kahoot speed-based scoring?,Faster correct answers earn higher points,Everyone gets equal points,Random bonus points,Slowest answer wins,1,15,1000,Easy
