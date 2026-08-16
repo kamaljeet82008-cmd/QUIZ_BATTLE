@@ -326,15 +326,56 @@ export { db };
 
 export const isFirebaseConfigured = Boolean(db);
 
+const safeStorage = {
+  getItem: (key) => {
+    try {
+      if (typeof window === 'undefined') {
+        return null;
+      }
+
+      return window.localStorage.getItem(key);
+    } catch (error) {
+      console.warn('localStorage getItem failed:', error);
+      return null;
+    }
+  },
+  setItem: (key, value) => {
+    try {
+      if (typeof window === 'undefined') {
+        return;
+      }
+
+      window.localStorage.setItem(key, value);
+    } catch (error) {
+      console.warn('localStorage setItem failed:', error);
+    }
+  },
+  removeItem: (key) => {
+    try {
+      if (typeof window === 'undefined') {
+        return;
+      }
+
+      window.localStorage.removeItem(key);
+    } catch (error) {
+      console.warn('localStorage removeItem failed:', error);
+    }
+  }
+};
 
 // ======================================================
 // BROADCAST CHANNEL
 // ======================================================
 
-const channel =
-  typeof BroadcastChannel !== 'undefined'
-    ? new BroadcastChannel('quiz_battle_events')
-    : null;
+let channel = null;
+
+try {
+  if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+    channel = new BroadcastChannel('quiz_battle_events');
+  }
+} catch (error) {
+  console.warn('BroadcastChannel unavailable:', error);
+}
 
 const FALLBACK_KEY_PREFIX = 'qb_session_';
 
@@ -358,7 +399,7 @@ export const broadcastLocalEvent = (
   }
 
   try {
-    localStorage.setItem(
+    safeStorage.setItem(
       'qb_last_event',
       JSON.stringify(eventData)
     );
@@ -504,7 +545,7 @@ export const saveGameSessionToFirebase =
       }
 
       // Local fallback
-      localStorage.setItem(
+      safeStorage.setItem(
         `${FALLBACK_KEY_PREFIX}${normalizedPin}`,
         JSON.stringify(sessionData)
       );
@@ -575,7 +616,7 @@ export const getGameSessionFromFirebase =
     // Local fallback
     try {
       const localSession =
-        localStorage.getItem(
+        safeStorage.getItem(
           `${FALLBACK_KEY_PREFIX}${normalizedPin}`
         );
 
@@ -631,29 +672,30 @@ export const updateGameSessionInFirebase =
 
       // Local fallback
       const existing =
-        localStorage.getItem(
+        safeStorage.getItem(
           `${FALLBACK_KEY_PREFIX}${normalizedPin}`
         );
 
-      if (existing) {
-        const updated = {
-          ...JSON.parse(existing),
-          ...updateFields
-        };
+      const parsedExisting =
+        existing ? JSON.parse(existing) : {};
 
-        localStorage.setItem(
-          `${FALLBACK_KEY_PREFIX}${normalizedPin}`,
-          JSON.stringify(updated)
-        );
+      const updated = {
+        ...parsedExisting,
+        ...updateFields
+      };
 
-        broadcastLocalEvent(
-          'GAME_SESSION_UPDATED',
-          {
-            gamePin: normalizedPin,
-            sessionData: updated
-          }
-        );
-      }
+      safeStorage.setItem(
+        `${FALLBACK_KEY_PREFIX}${normalizedPin}`,
+        JSON.stringify(updated)
+      );
+
+      broadcastLocalEvent(
+        'GAME_SESSION_UPDATED',
+        {
+          gamePin: normalizedPin,
+          sessionData: updated
+        }
+      );
 
     } catch (error) {
       console.error(
@@ -720,7 +762,7 @@ export const savePlayerToFirebase =
         `qb_players_${normalizedPin}`;
 
       const existingRaw =
-        localStorage.getItem(key);
+        safeStorage.getItem(key);
 
       const players =
         existingRaw
@@ -732,7 +774,7 @@ export const savePlayerToFirebase =
         ...player
       };
 
-      localStorage.setItem(
+      safeStorage.setItem(
         key,
         JSON.stringify(players)
       );
@@ -935,7 +977,7 @@ export const subscribeToGameSession =
     // Local
     try {
       const localSession =
-        localStorage.getItem(
+        safeStorage.getItem(
           `${FALLBACK_KEY_PREFIX}${normalizedPin}`
         );
 
@@ -1067,7 +1109,7 @@ export const subscribeToPlayers =
         `qb_players_${normalizedPin}`;
 
       const existingRaw =
-        localStorage.getItem(key);
+        safeStorage.getItem(key);
 
       if (existingRaw) {
         callback(
